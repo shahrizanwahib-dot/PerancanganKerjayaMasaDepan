@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cita-Cita Saya - Interactive Slides</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Bangers&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #0f172a;
+            overflow: hidden;
+            color: #1e293b;
+        }
+
+        .slide {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            padding: 5rem 2rem 2rem 2rem;
+            animation: slideFade 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active { display: flex; flex-direction: column; }
+
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .comic-box {
+            border: 5px solid #000;
+            box-shadow: 12px 12px 0px #000;
+            background: white;
+            transition: all 0.2s;
+        }
+
+        .nav-btn {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover { background: #2563eb; transform: translateY(-2px); }
+
+        #fsPrompt {
+            position: fixed;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .worksheet-scroll::-webkit-scrollbar { width: 8px; }
+        .worksheet-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+        .worksheet-scroll::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <div id="fsPrompt">Tekan <span class="font-bold text-yellow-400">F</span> untuk Skrin Penuh</div>
+
+    <!-- Global Nav -->
+    <nav class="fixed top-0 w-full z-[100] flex justify-between items-center px-10 py-5">
+        <div class="flex items-center gap-4 text-black">
+            <div class="bg-yellow-400 px-4 py-1 comic-box font-black italic tracking-widest uppercase">Cita-cita Saya</div>
+        </div>
+        <div class="flex items-center gap-4 text-white">
+            <button onclick="changeSlide(-1)" class="nav-btn"><i class="fas fa-arrow-left"></i></button>
+            <div id="slideCounter" class="bg-white text-black px-6 py-2 comic-box font-black text-lg">1 / 21</div>
+            <button onclick="changeSlide(1)" class="nav-btn"><i class="fas fa-arrow-right"></i></button>
+        </div>
+    </nav>
+
+    <!-- 1: HERO -->
+    <div class="slide active relative overflow-hidden" id="slide-1">
+        <div class="absolute inset-0 bg-slate-900 bg-center bg-cover" style="background-image: url('hero.jpg');">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-900/90 to-black/60 text-white"></div>
+        </div>
+        <div class="relative z-10 h-full flex flex-col justify-center px-20 text-white">
+            <span class="bg-yellow-400 text-black px-6 py-2 font-black w-fit mb-8 rotate-2 shadow-xl tracking-widest uppercase">IGCSE BAHASA MELAYU 0546</span>
+            
+            <h1 class="text-[10rem] font-black leading-[1.1] italic mb-8 uppercase" style="font-family: 'Bangers';">
+                <span class="tracking-wide">IMPIAN</span>
+                <br>
+                <span class="mt-2 inline-block tracking-widest text-yellow-400">SAYA</span>
+            </h1>
+            
+            <p class="text-4xl font-bold opacity-80 mt-2 border-l-8 border-yellow-400 pl-6 tracking-wide">Membina masa depan yang hebat.</p>
+            <div class="mt-12 flex gap-6 text-black">
+                <button onclick="changeSlide(1)" class="bg-white px-12 py-5 font-black text-2xl comic-box hover:bg-yellow-400 transition-all tracking-widest uppercase">JOM MULA!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2: OBJEKTIF -->
+    <div class="slide bg-slate-50 justify-center" id="slide-2">
+        <div class="w-full max-w-[90vw] mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center text-black">
+            <div class="comic-box p-12 bg-white -rotate-1">
+                <h2 class="text-5xl font-black mb-10 text-blue-600 underline underline-offset-8 italic tracking-widest uppercase">Apa Kita Belajar?</h2>
+                <div class="space-y-8">
+                    <div class="flex items-center gap-6">
+                        <span class="w-16 h-16 bg-black text-white flex items-center justify-center text-3xl font-black rounded-full shadow-lg">1</span>
+                        <p class="text-3xl font-bold tracking-wide">Mengenal pasti 10 jenis pekerjaan</p>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <span class="w-16 h-16 bg-black text-white flex items-center justify-center text-3xl font-black rounded-full shadow-lg">2</span>
+                        <p class="text-3xl font-bold tracking-wide">Menyatakan lokasi dan tempat kerja</p>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <span class="w-16 h-16 bg-black text-white flex items-center justify-center text-3xl font-black rounded-full shadow-lg">3</span>
+                        <p class="text-3xl font-bold tracking-wide">Memberikan alasan (kata hubung: kerana)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="comic-box p-12 bg-red-600 text-white rotate-1">
+                <h3 class="text-3xl font-black mb-4 uppercase text-yellow-300 tracking-widest">Fikir Sekarang!</h3>
+                <p class="text-5xl font-bold leading-tight italic tracking-wide">"Siapakah wira anda? Mengapa?"</p>
+                <p class="mt-8 text-xl font-medium opacity-80 italic tracking-wide">Kongsi jawapan anda dengan rakan dalam masa 30 saat.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3: DOKTOR -->
+    <div class="slide p-0" id="slide-3">
+        <div class="h-full w-full flex">
+            <div class="w-2/3 bg-slate-200 bg-center bg-cover" style="background-image: url('doktor.jpg');"></div>
+            <div class="w-1/3 bg-blue-600 flex flex-col justify-center p-12 text-white text-center">
+                <h2 class="text-[8rem] font-black leading-none mb-4 uppercase tracking-widest" style="font-family: 'Bangers'">01. DOKTOR</h2>
+                <div class="bg-black/20 p-8 comic-box border-white mb-6">
+                    <p class="text-xl uppercase font-bold text-yellow-400 mb-2 italic tracking-widest">Tempat Kerja:</p>
+                    <p class="text-5xl font-black uppercase tracking-widest">Hospital</p>
+                </div>
+                <p class="text-3xl font-bold italic opacity-80 text-center tracking-wide">"Merawat pesakit yang sedang sakit."</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4: GURU -->
+    <div class="slide bg-emerald-500 text-white" id="slide-4">
+        <div class="w-full max-w-[85vw] mx-auto grid grid-cols-2 gap-20 items-center h-full">
+            <div class="space-y-8">
+                <h2 class="text-[10rem] font-black leading-none uppercase tracking-widest" style="font-family: 'Bangers'">02.<br>GURU</h2>
+                <div class="comic-box bg-white text-black p-10">
+                    <p class="text-2xl font-black text-emerald-600 mb-2 italic tracking-widest uppercase">LOKASI:</p>
+                    <p class="text-6xl font-black uppercase italic tracking-widest">Sekolah</p>
+                </div>
+            </div>
+            <div class="comic-box overflow-hidden h-[70vh] bg-white">
+                <img src="guru.jpg" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+
+    <!-- 5: POLIS -->
+    <div class="slide p-0" id="slide-5">
+        <div class="h-full w-full flex flex-col md:flex-row">
+            <div class="md:w-1/2 flex flex-col justify-center px-20 bg-slate-900 text-white">
+                 <h2 class="text-[9rem] font-black text-yellow-400 leading-none mb-6 uppercase tracking-widest" style="font-family: 'Bangers'">03. POLIS</h2>
+                 <div class="comic-box bg-white text-black p-10 -rotate-3">
+                    <p class="text-xl font-bold text-slate-500 italic uppercase tracking-widest">Tugas Utama:</p>
+                    <p class="text-4xl font-black tracking-wide">Menjaga keselamatan orang awam.</p>
+                 </div>
+            </div>
+            <div class="md:w-1/2 bg-slate-800 bg-center bg-cover border-l-[10px] border-black" style="background-image: url('polis.jpg');"></div>
+        </div>
+    </div>
+
+    <!-- 6: JURUTERBANG -->
+    <div class="slide bg-sky-400 text-white" id="slide-6">
+        <div class="w-full max-w-[90vw] mx-auto h-full flex flex-col items-center justify-center">
+            <h2 class="text-[8rem] font-black uppercase mb-12 shadow-text tracking-widest" style="font-family: 'Bangers'">04. JURUTERBANG</h2>
+            <div class="grid grid-cols-3 gap-10 w-full text-black">
+                <div class="comic-box p-10 bg-white text-center">
+                    <i class="fas fa-plane text-6xl text-sky-600 mb-4"></i>
+                    <p class="text-2xl font-black uppercase tracking-widest">Lapangan Terbang</p>
+                </div>
+                <div class="comic-box p-10 bg-white text-center">
+                    <i class="fas fa-cloud text-6xl text-sky-600 mb-4"></i>
+                    <p class="text-2xl font-black uppercase tracking-widest">Mengawal Pesawat</p>
+                </div>
+                <div class="comic-box overflow-hidden h-40 bg-white">
+                    <img src="kapal-terbang.jpg" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7: CABARAN KILAT (CFU) -->
+    <div class="slide items-center justify-center bg-yellow-400" id="slide-7">
+        <h2 class="text-7xl font-black mb-12 uppercase italic underline text-black tracking-widest">CABARAN KILAT! ⚡</h2>
+        <div class="max-w-4xl w-full comic-box p-12 bg-white text-center">
+            <p class="text-4xl font-black mb-12 leading-relaxed italic text-slate-800 text-black tracking-wide">
+                "Siapakah yang bertugas di balai polis?"
+            </p>
+            <div class="grid grid-cols-2 gap-8 text-black">
+                <button onclick="quizFeedback(this, false)" class="comic-box py-8 text-3xl font-black hover:bg-red-100 uppercase transition-all tracking-widest">A. GURU</button>
+                <button onclick="quizFeedback(this, true)" class="comic-box py-8 text-3xl font-black hover:bg-green-100 uppercase transition-all tracking-widest">B. POLIS</button>
+            </div>
+            <p id="quizRes" class="mt-8 text-3xl font-black min-h-[50px] tracking-widest uppercase"></p>
+        </div>
+    </div>
+
+    <!-- 8: AHLI BOMBA -->
+    <div class="slide bg-red-700 text-white" id="slide-8">
+        <div class="flex flex-col md:flex-row gap-10 h-full">
+             <div class="md:w-1/2 comic-box overflow-hidden bg-white">
+                <img src="bomba.jpg" class="w-full h-full object-cover">
+             </div>
+             <div class="md:w-1/2 flex flex-col justify-center p-12">
+                <h2 class="text-[7rem] font-black leading-tight mb-8 uppercase tracking-widest" style="font-family: 'Bangers'">05. AHLI BOMBA</h2>
+                <div class="bg-white text-black p-10 comic-box rotate-1 text-center">
+                    <p class="text-2xl font-bold italic mb-4 tracking-wide">"Memadamkan kebakaran dan menyelamatkan mangsa."</p>
+                    <p class="text-4xl font-black text-red-600 underline uppercase tracking-widest">Balai Bomba</p>
+                </div>
+             </div>
+        </div>
+    </div>
+
+    <!-- 9: CEF -->
+    <div class="slide bg-orange-500 text-white" id="slide-9">
+        <div class="h-full flex flex-col items-center justify-center text-center">
+            <h2 class="text-[10rem] font-black italic uppercase tracking-widest" style="font-family: 'Bangers'">06. CEF</h2>
+            <p class="text-5xl font-black bg-black text-white px-10 py-4 mb-10 comic-box -rotate-2 uppercase tracking-widest">Tukang Masak</p>
+            <div class="max-w-4xl grid grid-cols-2 gap-10 text-black">
+                <div class="comic-box p-8 bg-white text-center">
+                    <p class="text-6xl font-black uppercase tracking-widest">Dapur</p>
+                    <p class="text-xl font-bold opacity-50 uppercase italic tracking-wide">Lokasi</p>
+                </div>
+                <div class="comic-box overflow-hidden h-48 bg-white">
+                    <img src="cef.jpg" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10: PELUKIS -->
+    <div class="slide bg-purple-600 text-white" id="slide-10">
+        <div class="w-full max-w-[90vw] mx-auto grid grid-cols-2 gap-12 h-full items-center text-center text-black">
+            <div>
+                 <h2 class="text-[9rem] font-black leading-none mb-6 uppercase tracking-widest text-white" style="font-family: 'Bangers'">07.<br>PELUKIS</h2>
+                 <p class="text-4xl font-black bg-yellow-400 text-black p-4 w-fit comic-box mx-auto uppercase tracking-widest">Seniman</p>
+            </div>
+            <div class="space-y-6">
+                <div class="comic-box overflow-hidden h-64 bg-white">
+                    <img src="pelukis.jpg" class="w-full h-full object-cover">
+                </div>
+                <div class="comic-box p-8 bg-white text-black text-3xl font-bold uppercase tracking-widest">
+                    🏛️ Galeri Seni atau Studio.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 11: SAINTIS -->
+    <div class="slide bg-indigo-900 text-white" id="slide-11">
+        <div class="flex h-full items-center gap-20 px-20">
+            <div class="w-1/2">
+                <h2 class="text-[8rem] font-black leading-none mb-10 uppercase tracking-widest" style="font-family: 'Bangers'">08. SAINTIS</h2>
+                <div class="bg-white/10 p-10 comic-box border-white/30">
+                    <p class="text-4xl font-black mb-4 uppercase tracking-widest">Makmal</p>
+                    <p class="text-2xl opacity-80 italic tracking-wide">"Menjalankan eksperimen dan mencari penemuan baharu."</p>
+                </div>
+            </div>
+            <div class="w-1/2 h-[60vh] comic-box overflow-hidden border-8 border-indigo-400 bg-white">
+                <img src="saintis.jpg" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+
+    <!-- 12: MEKANIK -->
+    <div class="slide bg-zinc-800 text-white" id="slide-12">
+        <div class="h-full flex flex-col justify-center items-center">
+             <div class="comic-box p-12 bg-zinc-100 text-black text-center max-w-4xl rotate-1">
+                <h2 class="text-7xl font-black mb-6 uppercase tracking-widest text-black">09. MEKANIK</h2>
+                <div class="comic-box h-48 w-full overflow-hidden mb-6 bg-white">
+                    <img src="mekanik.jpg" class="w-full h-full object-cover">
+                </div>
+                <p class="text-3xl font-bold mb-8 italic text-black tracking-wide">"Membaiki kenderaan di bengkel."</p>
+                <div class="bg-zinc-800 text-yellow-400 p-6 text-5xl font-black tracking-widest uppercase">BENGKEL</div>
+             </div>
+        </div>
+    </div>
+
+    <!-- 13: ASKAR -->
+    <div class="slide bg-emerald-900 text-white" id="slide-13">
+        <div class="w-full h-full flex flex-col items-end justify-center px-40 text-right text-black">
+             <h2 class="text-[10rem] font-black text-yellow-500 mb-6 uppercase tracking-widest" style="font-family: 'Bangers'">10. ASKAR</h2>
+             <div class="comic-box p-10 bg-white text-black max-w-xl -rotate-2">
+                <div class="comic-box h-48 w-full overflow-hidden mb-6 bg-white">
+                    <img src="askar.jpg" class="w-full h-full object-cover">
+                </div>
+                <p class="text-4xl font-black mb-4 uppercase tracking-widest text-center">Kem Tentera</p>
+                <p class="text-2xl font-bold text-slate-500 italic text-center tracking-wide">"Berjuang demi negara dan menjaga kedaulatan tanah air."</p>
+             </div>
+        </div>
+    </div>
+
+    <!-- 14: PADANKAN (CFU) -->
+    <div class="slide bg-slate-900 text-white items-center justify-center" id="slide-14">
+        <h2 class="text-5xl font-black mb-12 uppercase italic underline text-yellow-400 tracking-widest">PADANKAN TEMPAT KERJA!</h2>
+        <div class="grid grid-cols-2 gap-6 max-w-4xl text-black">
+            <div class="comic-box p-6 bg-white font-black text-2xl uppercase tracking-widest text-center">Mekanik</div>
+            <div class="comic-box p-6 bg-blue-600 text-white font-black text-2xl uppercase tracking-widest text-center">Bengkel</div>
+            <div class="comic-box p-6 bg-white font-black text-2xl uppercase tracking-widest text-center">Saintis</div>
+            <div class="comic-box p-6 bg-blue-600 text-white font-black text-2xl uppercase tracking-widest text-center">Makmal</div>
+            <div class="comic-box p-6 bg-white font-black text-2xl uppercase tracking-widest text-center">Tukang Masak</div>
+            <div class="comic-box p-6 bg-blue-600 text-white font-black text-2xl uppercase tracking-widest text-center">Dapur</div>
+        </div>
+    </div>
+
+    <!-- 15: FORMULA AYAT -->
+    <div class="slide bg-slate-100" id="slide-15">
+        <div class="w-full max-w-[90vw] mx-auto text-black">
+             <h2 class="text-6xl font-black mb-12 text-center uppercase tracking-widest">Bina Ayat (Formula Tatabahasa)</h2>
+             <div class="grid grid-cols-5 gap-4 items-center mb-16">
+                <div class="comic-box p-8 bg-blue-600 text-white text-center text-4xl font-black uppercase tracking-widest">Saya</div>
+                <div class="text-center text-6xl font-black">+</div>
+                <div class="comic-box p-8 bg-slate-800 text-white text-center text-3xl font-black uppercase italic tracking-widest">mahu menjadi</div>
+                <div class="text-center text-6xl font-black">+</div>
+                <div class="comic-box p-8 border-4 border-dashed border-blue-500 text-center text-3xl font-black text-blue-600 underline uppercase italic tracking-widest">________</div>
+             </div>
+             <div class="grid grid-cols-3 gap-8 text-center text-black">
+                <div class="comic-box p-10 bg-white text-3xl font-bold uppercase tracking-widest">"Saya mahu menjadi <span class="text-blue-600 underline italic">doktor</span>."</div>
+                <div class="comic-box p-10 bg-white text-3xl font-bold uppercase tracking-widest">"Saya mahu menjadi <span class="text-red-600 underline italic">polis</span>."</div>
+                <div class="comic-box p-10 bg-white text-3xl font-bold uppercase tracking-widest">"Saya mahu menjadi <span class="text-emerald-600 underline italic">guru</span>."</div>
+             </div>
+        </div>
+    </div>
+
+    <!-- 16: FIKIRKAN (Stretch It) -->
+    <div class="slide items-center justify-center bg-amber-400" id="slide-16">
+        <div class="max-w-5xl text-center text-black">
+            <h2 class="text-[7rem] font-black mb-10 uppercase italic tracking-widest text-black" style="font-family: 'Bangers'">STRETCH IT! 🤔</h2>
+            <div class="comic-box p-12 bg-white -rotate-1 text-black">
+                <p class="text-5xl font-black leading-tight mb-8 tracking-widest uppercase">
+                    "Mengapa kita perlu mempunyai cita-cita?"
+                </p>
+                <p class="text-2xl text-slate-500 font-bold italic underline tracking-wide">Bincang: Adakah impian itu percuma? Kenapa kita perlu bekerja keras?</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 17: TUGASAN MENULIS -->
+    <div class="slide bg-white" id="slide-17">
+        <div class="w-full max-w-[90vw] mx-auto comic-box p-16 h-full relative overflow-hidden text-black">
+            <div class="absolute top-0 left-20 w-1 h-full bg-red-200"></div>
+            <div class="ml-24">
+                <h2 class="text-6xl font-black mb-10 uppercase italic tracking-widest underline underline-offset-8">Tugasan Menulis ✍️</h2>
+                <div class="space-y-16 text-4xl font-bold text-slate-800 text-black">
+                    <p class="border-b-4 border-slate-100 pb-4 tracking-wide">1. Nama saya _______________ .</p>
+                    <p class="border-b-4 border-slate-100 pb-4 tracking-wide">2. Saya mahu menjadi seorang _______________ .</p>
+                    <p class="border-b-4 border-slate-100 pb-4 tracking-wide">3. Saya akan bertugas di _______________ .</p>
+                    <p class="border-b-4 border-slate-100 pb-4 tracking-wide">4. Saya meminati kerjaya ini kerana _______________ .</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 18: COLD CALL -->
+    <div class="slide items-center justify-center bg-red-600 text-white" id="slide-18">
+        <h2 class="text-8xl font-black mb-12 uppercase italic tracking-widest text-white" style="font-family: 'Bangers'">PANGGILAN RAWAK! 🎲</h2>
+        <div class="w-[500px] h-60 bg-white comic-box text-black flex items-center justify-center mb-12 rotate-2">
+            <p id="pickerName" class="text-7xl font-black uppercase text-center tracking-widest text-black">SIAPA?</p>
+        </div>
+        <button onclick="pickStudent()" class="bg-black text-white px-20 py-8 rounded-full font-black text-4xl hover:bg-yellow-400 hover:text-black transition-all active:scale-90 shadow-2xl uppercase tracking-widest text-white">
+            PUTAR NAMA!
+        </button>
+    </div>
+
+    <!-- 19: REKAP -->
+    <div class="slide bg-indigo-600 text-white items-center justify-center text-center" id="slide-19">
+        <h2 class="text-6xl font-black mb-12 uppercase tracking-widest underline underline-offset-8 text-white">IMBAS KEMBALI</h2>
+        <div class="flex flex-wrap gap-10 justify-center max-w-6xl text-white">
+            <span class="text-9xl font-black opacity-20 uppercase tracking-widest">Doktor</span>
+            <span class="text-6xl font-black opacity-60 uppercase tracking-widest">Guru</span>
+            <span class="text-8xl font-black opacity-40 italic uppercase tracking-widest">Polis</span>
+            <span class="text-7xl font-black opacity-100 uppercase tracking-widest">Bomba</span>
+            <span class="text-5xl font-black opacity-50 underline uppercase tracking-widest text-white">Cef</span>
+            <span class="text-8xl font-black opacity-80 uppercase tracking-widest">Mekanik</span>
+            <span class="text-6xl font-black opacity-30 uppercase tracking-widest">Saintis</span>
+            <span class="text-9xl font-black opacity-10 uppercase tracking-widest text-white">Askar</span>
+        </div>
+    </div>
+
+    <!-- 20: TIKET KELUAR -->
+    <div class="slide items-center justify-center bg-black text-white text-center" id="slide-20">
+        <h2 class="text-[12rem] font-black leading-none italic mb-8 uppercase tracking-widest text-white" style="font-family: 'Bangers'">SIAP!</h2>
+        <div class="comic-box p-12 bg-white text-black max-w-3xl border-yellow-400">
+            <p class="text-2xl font-black uppercase mb-6 text-red-600 italic tracking-widest">Tiket Keluar (Exit Ticket):</p>
+            <p class="text-4xl font-bold leading-snug tracking-widest uppercase">"Sebutkan satu cita-cita pilihan anda dan tempat kerja kepada guru."</p>
+            <p class="mt-8 text-xl font-bold opacity-50 italic underline tracking-wide">Jangan lupa jawab soalan di lembaran kerja selepas ini!</p>
+        </div>
+        <button onclick="changeSlide(1)" class="mt-12 bg-yellow-400 text-black px-10 py-4 font-black text-2xl comic-box hover:bg-white uppercase italic tracking-widest transition-all">Seterusnya: Lembaran Kerja</button>
+    </div>
+
+    <!-- 21: WORKSHEET -->
+    <div class="slide bg-slate-100 p-0" id="slide-21">
+        <div class="flex h-full w-full text-black">
+            <div class="w-1/4 bg-blue-700 text-white p-12 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-6xl font-black uppercase mb-6 leading-tight italic tracking-widest text-white" style="font-family: 'Bangers'">LEMBARAN<br>KERJA</h2>
+                    <p class="text-xl font-bold opacity-80 mb-8 border-l-4 border-yellow-400 pl-4 italic tracking-wide text-white">Uji pengetahuan anda dengan 30 soalan pantas.</p>
+                </div>
+                <div class="bg-black/20 p-6 comic-box border-white/50 text-center text-white">
+                    <p class="text-sm uppercase font-bold text-yellow-300 mb-2 italic tracking-widest">Skor Anda:</p>
+                    <p id="scoreDisplay" class="text-4xl font-black tracking-[0.2em]">0 / 30</p>
+                </div>
+            </div>
+            <div class="w-3/4 p-12 worksheet-scroll overflow-y-auto bg-slate-100">
+                <div class="max-w-3xl mx-auto space-y-12 pb-20" id="worksheetContainer">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Settings -->
+    <div class="fixed bottom-5 right-5 flex gap-4 z-[200] text-white">
+        <button onclick="toggleFullscreen()" class="nav-btn bg-white/10 hover:bg-blue-600 transition-all"><i class="fas fa-expand"></i></button>
+        <button onclick="toggleModal()" class="nav-btn bg-white/10 hover:bg-red-600 transition-all"><i class="fas fa-users"></i></button>
+    </div>
+
+    <!-- Modal for Student Names -->
+    <div id="studentModal" class="fixed inset-0 bg-black/90 z-[300] hidden items-center justify-center p-6 text-black">
+        <div class="bg-white p-10 comic-box max-w-lg w-full text-black">
+            <h3 class="text-3xl font-black mb-6 uppercase tracking-widest text-center">Daftar Nama Murid:</h3>
+            <textarea id="studentNames" class="w-full h-64 border-4 border-black p-6 font-bold text-xl mb-6 shadow-inner focus:outline-none focus:ring-4 focus:ring-blue-400 text-black">Ahmad
+Chong
+Siti
+Raju
+Muthu
+Farah
+Lee
+Sarah
+Wei Han
+Devi</textarea>
+            <button onclick="toggleModal()" class="w-full bg-blue-600 text-white py-5 font-black text-2xl shadow-lg hover:bg-black transition-colors uppercase tracking-widest">SIMPAN NAMA</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 21;
+        let score = 0;
+
+        function updateSlide() {
+            document.querySelectorAll('.slide').forEach(function(s) { s.classList.remove('active'); });
+            document.getElementById('slide-' + currentSlide).classList.add('active');
+            document.getElementById('slideCounter').innerText = currentSlide + ' / ' + totalSlides;
+            document.getElementById('slide-' + currentSlide).scrollTop = 0;
+        }
+
+        function changeSlide(dir) {
+            currentSlide += dir;
+            if (currentSlide < 1) currentSlide = 1;
+            if (currentSlide > totalSlides) currentSlide = totalSlides;
+            updateSlide();
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(function(err) {
+                    console.log('Error: ' + err.message);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        function quizFeedback(btn, isCorrect) {
+            const res = document.getElementById('quizRes');
+            if(isCorrect) {
+                res.innerText = "TEPAT SEKALI! 🎯🔥";
+                res.className = "mt-8 text-3xl font-black text-green-600 animate-bounce uppercase tracking-widest";
+            } else {
+                res.innerText = "ADUHA... SALAH TU! CUBA LAGI. ❌";
+                res.className = "mt-8 text-3xl font-black text-red-600 animate-shake uppercase tracking-widest";
+            }
+        }
+
+        function pickStudent() {
+            const namesInput = document.getElementById('studentNames').value;
+            const names = namesInput.split('\n').filter(function(n) { return n.trim() !== ""; });
+            const display = document.getElementById('pickerName');
+            
+            if (names.length === 0) {
+                display.innerText = "ISI NAMA!";
+                return;
+            }
+
+            let i = 0;
+            const timer = setInterval(function() {
+                display.innerText = names[Math.floor(Math.random() * names.length)];
+                i++;
+                if (i > 15) {
+                    clearInterval(timer);
+                    display.innerText = names[Math.floor(Math.random() * names.length)];
+                    display.classList.add('text-red-600');
+                    setTimeout(function() { display.classList.remove('text-red-600'); }, 2000);
+                }
+            }, 80);
+        }
+
+        function toggleModal() {
+            const m = document.getElementById('studentModal');
+            if (m.classList.contains('hidden')) {
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            } else {
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+        }
+
+        const questions = [
+            { q: "Doktor bertugas di...", a: "Hospital", options: ["Hospital", "Sekolah"] },
+            { q: "Guru bertugas di...", a: "Sekolah", options: ["Dapur", "Sekolah"] },
+            { q: "Anggota polis menjaga...", a: "Keselamatan", options: ["Pintu", "Keselamatan"] },
+            { q: "Mekanik membaiki...", a: "Kereta", options: ["Kereta", "Meja"] },
+            { q: "Juruterbang mengendalikan...", a: "Pesawat", options: ["Bas", "Pesawat"] },
+            { q: "Ahli bomba memadamkan...", a: "Api", options: ["Api", "Lampu"] },
+            { q: "Tukang masak berada di...", a: "Dapur", options: ["Dapur", "Makmal"] },
+            { q: "Saintis bertugas di...", a: "Makmal", options: ["Pejabat", "Makmal"] },
+            { q: "Askar menjaga kedaulatan...", a: "Negara", options: ["Negara", "Rumah"] },
+            { q: "Pelukis menghasilkan...", a: "Lukisan", options: ["Buku", "Lukisan"] },
+            { q: "Lokasi kerja ahli bomba?", a: "Balai Bomba", options: ["Balai Bomba", "Klinik"] },
+            { q: "Lokasi kerja mekanik?", a: "Bengkel", options: ["Kedai", "Bengkel"] },
+            { q: "Lokasi kerja cef?", a: "Restoran", options: ["Restoran", "Pasar"] },
+            { q: "Siapakah yang merawat pesakit?", a: "Doktor", options: ["Doktor", "Polis"] },
+            { q: "Siapakah yang mendidik murid?", a: "Guru", options: ["Guru", "Saintis"] },
+            { q: "Siapakah yang menerbangkan pesawat?", a: "Juruterbang", options: ["Juruterbang", "Askar"] },
+            { q: "Siapakah yang menangkap penjenayah?", a: "Polis", options: ["Polis", "Cef"] },
+            { q: "Siapakah yang berjuang demi negara?", a: "Askar", options: ["Askar", "Pelukis"] },
+            { q: "Alatan yang digunakan oleh saintis?", a: "Mikroskop", options: ["Penukul", "Mikroskop"] },
+            { q: "Alatan yang digunakan oleh mekanik?", a: "Spanar", options: ["Spanar", "Stetoskop"] },
+            { q: "Saya ____ menjadi guru.", a: "mahu", options: ["mahu", "suka"] },
+            { q: "Guru ____ di sekolah.", a: "mengajar", options: ["belajar", "mengajar"] },
+            { q: "Polis ____ seorang yang berani.", a: "seorang", options: ["seorang", "seekor"] },
+            { q: "Hospital ____ lokasi doktor bertugas.", a: "ialah", options: ["ialah", "adalah"] },
+            { q: "Kereta ____ oleh mekanik.", a: "dibaiki", options: ["dibaiki", "dimasak"] },
+            { q: "Cef ____ makanan yang lazat.", a: "memasak", options: ["makan", "memasak"] },
+            { q: "Api ____ oleh ahli bomba.", a: "dipadamkan", options: ["dihidupkan", "dipadamkan"] },
+            { q: "Pesawat ____ oleh juruterbang.", a: "dipandu", options: ["dipandu", "ditarik"] },
+            { q: "Kajian dijalankan di ____.", a: "makmal", options: ["makmal", "padang"] },
+            { q: "Pelukis melukis sebuah ____.", a: "potret", options: ["potret", "lagu"] }
+        ];
+
+        function generateWorksheet() {
+            const container = document.getElementById('worksheetContainer');
+            questions.forEach(function(item, index) {
+                const qDiv = document.createElement('div');
+                qDiv.className = "comic-box p-8 bg-white text-black mb-8";
+                let html = '<p class="text-2xl font-black mb-6 uppercase tracking-widest text-black">' + (index + 1) + '. ' + item.q + '</p>';
+                html += '<div class="grid grid-cols-2 gap-4">';
+                item.options.forEach(function(opt) {
+                    html += '<button onclick="checkAnswer(this, \'' + opt + '\', \'' + item.a + '\')" class="p-4 border-2 border-black font-bold text-xl hover:bg-yellow-100 transition-colors uppercase italic tracking-widest text-black">' + opt + '</button>';
+                });
+                html += '</div>';
+                qDiv.innerHTML = html;
+                container.appendChild(qDiv);
+            });
+        }
+
+        function checkAnswer(btn, selected, correct) {
+            const parent = btn.parentElement;
+            const buttons = parent.querySelectorAll('button');
+            buttons.forEach(function(b) { b.disabled = true; });
+
+            if (selected === correct) {
+                btn.classList.add('bg-green-500');
+                btn.classList.add('text-white');
+                score++;
+                updateScore();
+            } else {
+                btn.classList.add('bg-red-500');
+                btn.classList.add('text-white');
+                buttons.forEach(function(b) {
+                    if(b.innerText.trim() === correct) {
+                        b.classList.add('bg-green-200');
+                        b.classList.add('text-black');
+                    }
+                });
+            }
+        }
+
+        function updateScore() {
+            document.getElementById('scoreDisplay').innerText = score + ' / 30';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key.toLowerCase() === 'f') toggleFullscreen();
+        });
+
+        window.onload = function() {
+            generateWorksheet();
+        };
+    </script>
+</body>
+</html>
